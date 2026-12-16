@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "QACA simulator: cost-aware selective telemetry for deadline-constrained edge–cloud task assignment"
+version: "3.1.2"
+date-released: "2026-12-16"
+license: MIT
+repository-code: "https://github.com/jarrayamoh/qaca-simulator"
+authors:
+  - family-names: Jarraya
+    given-names: Mohamed
+    orcid: "https://orcid.org/0000-0001-5782-1115"
+    affiliation: "Prince Musaid bin Abdulrahman University"
+abstract: >-
+  Discrete-event simulator, experiment drivers, analysis scripts and complete
+  results for QACA (quality-aware context acquisition), a dispatcher that buys
+  a synchronous telemetry query only when its predicted improvement of a
+  deadline-aware placement exceeds a price for its delay, bytes and queue
+  externality.
+keywords:
+  - edge computing
+  - task scheduling
+  - value of information
+  - telemetry
+  - simulation
