@@ -1,0 +1,27 @@
+digraph QACA {
+  rankdir=TB; nodesep=0.45; ranksep=0.32; dpi=300;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=14, color="#4a5a70", fillcolor="#eef2f7", penwidth=1.2];
+  edge [fontname="Helvetica", fontsize=12, color="#4a5a70", arrowsize=0.7];
+  task [label=<Task at head of dispatcher queue<BR/>(w, b, o, d)>, fillcolor="#ffffff"];
+  est [label=<Uncertainty estimator<BR/>K residual vectors per node (keyed uniforms)>];
+  loss [label=<Loss evaluator<BR/>Ĵ(t), Ĵ<SUB>j</SUB>(t+r<SUB>j</SUB>), σ̂<SUB>j</SUB>, Δ̂<SUB>j</SUB>, π<SUB>j</SUB>>];
+  scr [label=<Approximate screen, at the planning epoch t<BR/>keep j if Û<SUB>j</SUB> &gt; η>, fillcolor="#e6f2ea", color="#3d7a52"];
+  look [label=<One-query lookahead (Eq. 7b)<BR/>Ĝ<SUB>j</SUB> for survivors at the send and dispatch epochs;<BR/>queried node valued with the executed estimator>];
+  ctl [label=<max Ĝ<SUB>j</SUB> &gt; η ?>, shape=diamond, style="filled", fillcolor="#ffffff"];
+  q [label=<Synchronous query to j*<BR/>dispatcher blocked for r<SUB>j*</SUB>>];
+  rep [label=<Reply: accept if newer,<BR/>reset T̂<SUB>j*</SUB>, replay own dispatches>];
+  to [label=<Timeout: keep cache<BR/>(time advanced by r<SUB>j*</SUB>)>];
+  re [label=<Re-evaluate Ĵ at the dispatch epoch<BR/>from current cache, same uniforms>];
+  disp [label=<Dispatch to argmin Ĵ<BR/>update T̂ of chosen node>];
+  cache [label=<Context cache + bookkeeping<BR/>timestamped snapshots, T̂<SUB>j</SUB>>];
+  tel [label=<Periodic telemetry (interval P)<BR/>accepted by timestamp rule>, fillcolor="#ffffff"];
+  task -> est; cache -> est; est -> loss; loss -> scr;
+  scr -> look [label="survivors"];
+  scr -> disp [label="none survive", style=dashed];
+  look -> ctl;
+  ctl -> disp [label="no"];
+  ctl -> q [label="yes"];
+  q -> rep [label="success", style=dashed]; q -> to [label="failure", style=dashed];
+  rep -> re; to -> re; re -> disp;
+  tel -> cache; rep -> cache [style=dotted, arrowhead=none];
+}

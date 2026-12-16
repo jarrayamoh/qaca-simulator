@@ -1,0 +1,8 @@
+validation [validation_stale]: 15 done, 0 to run
+beta
+1.0     0.109331
+3.0     0.102194
+10.0    0.099650
+Name: DMR, dtype: float64
+validation [validation_stale]: 90 done, 60 to run
+done stale

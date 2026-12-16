@@ -1,0 +1,1039 @@
+{
+ "note": "Replay check of the reused simulator-v3.0 baseline rows (release 3.1.2).",
+ "legacy_rows": 2200,
+ "strata": 103,
+ "metrics_compared": 4326,
+ "strata_with_mismatch": 0,
+ "runs": [
+  {
+   "csv": "design",
+   "scenario": "stale_P0.25",
+   "policy": "Risk-cache",
+   "tag": "design_periodic",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.8
+  },
+  {
+   "csv": "design",
+   "scenario": "stale_P0.5",
+   "policy": "Risk-cache",
+   "tag": "design_periodic",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.7
+  },
+  {
+   "csv": "design",
+   "scenario": "stale_P1",
+   "policy": "Risk-cache",
+   "tag": "design_periodic",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.8
+  },
+  {
+   "csv": "design",
+   "scenario": "stale_P2",
+   "policy": "Risk-cache",
+   "tag": "design_periodic",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.8
+  },
+  {
+   "csv": "design",
+   "scenario": "stale_push0.02",
+   "policy": "Risk-cache",
+   "tag": "design_push",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.9
+  },
+  {
+   "csv": "design",
+   "scenario": "stale_push0.05",
+   "policy": "Risk-cache",
+   "tag": "design_push",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.8
+  },
+  {
+   "csv": "design",
+   "scenario": "stale_push0.1",
+   "policy": "Risk-cache",
+   "tag": "design_push",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.8
+  },
+  {
+   "csv": "design",
+   "scenario": "stale_push0.2",
+   "policy": "Risk-cache",
+   "tag": "design_push",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.7
+  },
+  {
+   "csv": "ks",
+   "scenario": "stale",
+   "policy": "Risk-cache",
+   "tag": "ks_K",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.7
+  },
+  {
+   "csv": "ks",
+   "scenario": "stale_rtt0.3",
+   "policy": "Risk-cache",
+   "tag": "rtt",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.7
+  },
+  {
+   "csv": "ks",
+   "scenario": "stale_rtt3",
+   "policy": "Risk-cache",
+   "tag": "rtt",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.7
+  },
+  {
+   "csv": "main",
+   "scenario": "primary",
+   "policy": "Age-triggered",
+   "tag": "main",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 1.3
+  },
+  {
+   "csv": "main",
+   "scenario": "primary",
+   "policy": "Always-refresh",
+   "tag": "main",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 1.7
+  },
+  {
+   "csv": "main",
+   "scenario": "primary",
+   "policy": "Gap-query",
+   "tag": "main",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 1.5
+  },
+  {
+   "csv": "main",
+   "scenario": "primary",
+   "policy": "MCT-cache",
+   "tag": "main",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.2
+  },
+  {
+   "csv": "main",
+   "scenario": "primary",
+   "policy": "Oracle-state",
+   "tag": "main",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.2
+  },
+  {
+   "csv": "main",
+   "scenario": "primary",
+   "policy": "Prediction-EWM",
+   "tag": "main",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.8
+  },
+  {
+   "csv": "main",
+   "scenario": "primary",
+   "policy": "Prediction-Kalman",
+   "tag": "main",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.8
+  },
+  {
+   "csv": "main",
+   "scenario": "primary",
+   "policy": "RR",
+   "tag": "main",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.1
+  },
+  {
+   "csv": "main",
+   "scenario": "primary",
+   "policy": "Random-query",
+   "tag": "main",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 1.4
+  },
+  {
+   "csv": "main",
+   "scenario": "primary",
+   "policy": "Risk-cache",
+   "tag": "main",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.8
+  },
+  {
+   "csv": "main",
+   "scenario": "stale",
+   "policy": "Age-triggered",
+   "tag": "main",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 1.2
+  },
+  {
+   "csv": "main",
+   "scenario": "stale",
+   "policy": "Always-refresh",
+   "tag": "main",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 1.5
+  },
+  {
+   "csv": "main",
+   "scenario": "stale",
+   "policy": "Gap-query",
+   "tag": "main",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 1.4
+  },
+  {
+   "csv": "main",
+   "scenario": "stale",
+   "policy": "MCT-cache",
+   "tag": "main",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.1
+  },
+  {
+   "csv": "main",
+   "scenario": "stale",
+   "policy": "Oracle-state",
+   "tag": "main",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.2
+  },
+  {
+   "csv": "main",
+   "scenario": "stale",
+   "policy": "Prediction-EWM",
+   "tag": "main",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.7
+  },
+  {
+   "csv": "main",
+   "scenario": "stale",
+   "policy": "Prediction-Kalman",
+   "tag": "main",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.7
+  },
+  {
+   "csv": "main",
+   "scenario": "stale",
+   "policy": "RR",
+   "tag": "main",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.1
+  },
+  {
+   "csv": "main",
+   "scenario": "stale",
+   "policy": "Random-query",
+   "tag": "main",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 1.4
+  },
+  {
+   "csv": "main",
+   "scenario": "stale",
+   "policy": "Risk-cache",
+   "tag": "main",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.7
+  },
+  {
+   "csv": "robust",
+   "scenario": "cheap_query",
+   "policy": "Age-triggered",
+   "tag": "robust",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 1.3
+  },
+  {
+   "csv": "robust",
+   "scenario": "cheap_query",
+   "policy": "Gap-query",
+   "tag": "robust",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 1.5
+  },
+  {
+   "csv": "robust",
+   "scenario": "cheap_query",
+   "policy": "Oracle-state",
+   "tag": "robust",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.2
+  },
+  {
+   "csv": "robust",
+   "scenario": "cheap_query",
+   "policy": "Risk-cache",
+   "tag": "robust",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.8
+  },
+  {
+   "csv": "robust",
+   "scenario": "expensive_query",
+   "policy": "Age-triggered",
+   "tag": "robust",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 1.3
+  },
+  {
+   "csv": "robust",
+   "scenario": "expensive_query",
+   "policy": "Gap-query",
+   "tag": "robust",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 1.4
+  },
+  {
+   "csv": "robust",
+   "scenario": "expensive_query",
+   "policy": "Oracle-state",
+   "tag": "robust",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.2
+  },
+  {
+   "csv": "robust",
+   "scenario": "expensive_query",
+   "policy": "Risk-cache",
+   "tag": "robust",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.8
+  },
+  {
+   "csv": "robust",
+   "scenario": "heavy",
+   "policy": "Age-triggered",
+   "tag": "robust",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 1.5
+  },
+  {
+   "csv": "robust",
+   "scenario": "heavy",
+   "policy": "Gap-query",
+   "tag": "robust",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 1.6
+  },
+  {
+   "csv": "robust",
+   "scenario": "heavy",
+   "policy": "Oracle-state",
+   "tag": "robust",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.2
+  },
+  {
+   "csv": "robust",
+   "scenario": "heavy",
+   "policy": "Risk-cache",
+   "tag": "robust",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.8
+  },
+  {
+   "csv": "robust",
+   "scenario": "heavy_stale",
+   "policy": "Age-triggered",
+   "tag": "robust",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 1.5
+  },
+  {
+   "csv": "robust",
+   "scenario": "heavy_stale",
+   "policy": "Gap-query",
+   "tag": "robust",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 1.6
+  },
+  {
+   "csv": "robust",
+   "scenario": "heavy_stale",
+   "policy": "Oracle-state",
+   "tag": "robust",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.2
+  },
+  {
+   "csv": "robust",
+   "scenario": "heavy_stale",
+   "policy": "Risk-cache",
+   "tag": "robust",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.8
+  },
+  {
+   "csv": "robust",
+   "scenario": "large",
+   "policy": "Age-triggered",
+   "tag": "robust",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 6.1
+  },
+  {
+   "csv": "robust",
+   "scenario": "large",
+   "policy": "Gap-query",
+   "tag": "robust",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 6.2
+  },
+  {
+   "csv": "robust",
+   "scenario": "large",
+   "policy": "Oracle-state",
+   "tag": "robust",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.7
+  },
+  {
+   "csv": "robust",
+   "scenario": "large",
+   "policy": "Risk-cache",
+   "tag": "robust",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 3.5
+  },
+  {
+   "csv": "robust",
+   "scenario": "light_fresh",
+   "policy": "Age-triggered",
+   "tag": "robust",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 1.1
+  },
+  {
+   "csv": "robust",
+   "scenario": "light_fresh",
+   "policy": "Gap-query",
+   "tag": "robust",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 1.2
+  },
+  {
+   "csv": "robust",
+   "scenario": "light_fresh",
+   "policy": "Oracle-state",
+   "tag": "robust",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.3
+  },
+  {
+   "csv": "robust",
+   "scenario": "light_fresh",
+   "policy": "Risk-cache",
+   "tag": "robust",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.7
+  },
+  {
+   "csv": "robust",
+   "scenario": "noisy",
+   "policy": "Age-triggered",
+   "tag": "robust",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 1.3
+  },
+  {
+   "csv": "robust",
+   "scenario": "noisy",
+   "policy": "Gap-query",
+   "tag": "robust",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 1.4
+  },
+  {
+   "csv": "robust",
+   "scenario": "noisy",
+   "policy": "Oracle-state",
+   "tag": "robust",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.2
+  },
+  {
+   "csv": "robust",
+   "scenario": "noisy",
+   "policy": "Risk-cache",
+   "tag": "robust",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.7
+  },
+  {
+   "csv": "robust",
+   "scenario": "poisson",
+   "policy": "Age-triggered",
+   "tag": "robust",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 1.3
+  },
+  {
+   "csv": "robust",
+   "scenario": "poisson",
+   "policy": "Gap-query",
+   "tag": "robust",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 1.5
+  },
+  {
+   "csv": "robust",
+   "scenario": "poisson",
+   "policy": "Oracle-state",
+   "tag": "robust",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.2
+  },
+  {
+   "csv": "robust",
+   "scenario": "poisson",
+   "policy": "Risk-cache",
+   "tag": "robust",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.7
+  },
+  {
+   "csv": "scale",
+   "scenario": "scale100_arrival",
+   "policy": "Risk-cache",
+   "tag": "scale_arrival",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 1.2
+  },
+  {
+   "csv": "scale",
+   "scenario": "scale100_util",
+   "policy": "Risk-cache",
+   "tag": "scale_util",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 8.8
+  },
+  {
+   "csv": "scale",
+   "scenario": "scale10_arrival",
+   "policy": "Risk-cache",
+   "tag": "scale_arrival",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.2
+  },
+  {
+   "csv": "scale",
+   "scenario": "scale10_util",
+   "policy": "Risk-cache",
+   "tag": "scale_util",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.1
+  },
+  {
+   "csv": "scale",
+   "scenario": "scale25_arrival",
+   "policy": "Risk-cache",
+   "tag": "scale_arrival",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.3
+  },
+  {
+   "csv": "scale",
+   "scenario": "scale25_util",
+   "policy": "Risk-cache",
+   "tag": "scale_util",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.8
+  },
+  {
+   "csv": "scale",
+   "scenario": "scale50_arrival",
+   "policy": "Risk-cache",
+   "tag": "scale_arrival",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.6
+  },
+  {
+   "csv": "scale",
+   "scenario": "scale50_util",
+   "policy": "Risk-cache",
+   "tag": "scale_util",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 2.2
+  },
+  {
+   "csv": "sweep",
+   "scenario": "stale_P1",
+   "policy": "Age-triggered",
+   "tag": "sweep",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 1.4
+  },
+  {
+   "csv": "sweep",
+   "scenario": "stale_P1",
+   "policy": "Gap-query",
+   "tag": "sweep",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 1.5
+  },
+  {
+   "csv": "sweep",
+   "scenario": "stale_P1",
+   "policy": "Prediction-EWM",
+   "tag": "sweep",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.7
+  },
+  {
+   "csv": "sweep",
+   "scenario": "stale_P1",
+   "policy": "Prediction-Kalman",
+   "tag": "sweep",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.7
+  },
+  {
+   "csv": "sweep",
+   "scenario": "stale_P1",
+   "policy": "Random-query",
+   "tag": "sweep",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 1.4
+  },
+  {
+   "csv": "sweep",
+   "scenario": "stale_P1",
+   "policy": "Risk-cache",
+   "tag": "sweep",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.7
+  },
+  {
+   "csv": "sweep",
+   "scenario": "stale_P2",
+   "policy": "Age-triggered",
+   "tag": "sweep",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 1.3
+  },
+  {
+   "csv": "sweep",
+   "scenario": "stale_P2",
+   "policy": "Gap-query",
+   "tag": "sweep",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 1.4
+  },
+  {
+   "csv": "sweep",
+   "scenario": "stale_P2",
+   "policy": "Prediction-EWM",
+   "tag": "sweep",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.7
+  },
+  {
+   "csv": "sweep",
+   "scenario": "stale_P2",
+   "policy": "Prediction-Kalman",
+   "tag": "sweep",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.7
+  },
+  {
+   "csv": "sweep",
+   "scenario": "stale_P2",
+   "policy": "Random-query",
+   "tag": "sweep",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 1.3
+  },
+  {
+   "csv": "sweep",
+   "scenario": "stale_P2",
+   "policy": "Risk-cache",
+   "tag": "sweep",
+   "seed": 1001,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.7
+  },
+  {
+   "csv": "validation",
+   "scenario": "primary",
+   "policy": "Age-triggered",
+   "tag": "v_age",
+   "seed": 401,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 1.1
+  },
+  {
+   "csv": "validation",
+   "scenario": "primary",
+   "policy": "Gap-query",
+   "tag": "v_gap",
+   "seed": 401,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 1.2
+  },
+  {
+   "csv": "validation",
+   "scenario": "primary",
+   "policy": "Random-query",
+   "tag": "v_rand",
+   "seed": 401,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 1.1
+  },
+  {
+   "csv": "validation",
+   "scenario": "primary",
+   "policy": "Risk-cache",
+   "tag": "v_beta",
+   "seed": 401,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.6
+  },
+  {
+   "csv": "validation",
+   "scenario": "primary_kf0.0001_0.001",
+   "policy": "Prediction-Kalman",
+   "tag": "v_kf",
+   "seed": 401,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.6
+  },
+  {
+   "csv": "validation",
+   "scenario": "primary_kf0.0001_0.01",
+   "policy": "Prediction-Kalman",
+   "tag": "v_kf",
+   "seed": 401,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.6
+  },
+  {
+   "csv": "validation",
+   "scenario": "primary_kf0.001_0.001",
+   "policy": "Prediction-Kalman",
+   "tag": "v_kf",
+   "seed": 401,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.6
+  },
+  {
+   "csv": "validation",
+   "scenario": "primary_kf0.001_0.01",
+   "policy": "Prediction-Kalman",
+   "tag": "v_kf",
+   "seed": 401,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.6
+  },
+  {
+   "csv": "validation",
+   "scenario": "primary_kf1e-05_0.001",
+   "policy": "Prediction-Kalman",
+   "tag": "v_kf",
+   "seed": 401,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.6
+  },
+  {
+   "csv": "validation",
+   "scenario": "primary_kf1e-05_0.01",
+   "policy": "Prediction-Kalman",
+   "tag": "v_kf",
+   "seed": 401,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.6
+  },
+  {
+   "csv": "validation",
+   "scenario": "stale",
+   "policy": "Age-triggered",
+   "tag": "v_age",
+   "seed": 401,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 1.1
+  },
+  {
+   "csv": "validation",
+   "scenario": "stale",
+   "policy": "Gap-query",
+   "tag": "v_gap",
+   "seed": 401,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 1.2
+  },
+  {
+   "csv": "validation",
+   "scenario": "stale",
+   "policy": "Random-query",
+   "tag": "v_rand",
+   "seed": 401,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 1.1
+  },
+  {
+   "csv": "validation",
+   "scenario": "stale",
+   "policy": "Risk-cache",
+   "tag": "v_beta",
+   "seed": 401,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.6
+  },
+  {
+   "csv": "validation",
+   "scenario": "stale_kf0.0001_0.001",
+   "policy": "Prediction-Kalman",
+   "tag": "v_kf",
+   "seed": 401,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.6
+  },
+  {
+   "csv": "validation",
+   "scenario": "stale_kf0.0001_0.01",
+   "policy": "Prediction-Kalman",
+   "tag": "v_kf",
+   "seed": 401,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.6
+  },
+  {
+   "csv": "validation",
+   "scenario": "stale_kf0.001_0.001",
+   "policy": "Prediction-Kalman",
+   "tag": "v_kf",
+   "seed": 401,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.6
+  },
+  {
+   "csv": "validation",
+   "scenario": "stale_kf0.001_0.01",
+   "policy": "Prediction-Kalman",
+   "tag": "v_kf",
+   "seed": 401,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.6
+  },
+  {
+   "csv": "validation",
+   "scenario": "stale_kf1e-05_0.001",
+   "policy": "Prediction-Kalman",
+   "tag": "v_kf",
+   "seed": 401,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.6
+  },
+  {
+   "csv": "validation",
+   "scenario": "stale_kf1e-05_0.01",
+   "policy": "Prediction-Kalman",
+   "tag": "v_kf",
+   "seed": 401,
+   "metrics": 42,
+   "mismatches": [],
+   "seconds": 0.6
+  }
+ ]
+}

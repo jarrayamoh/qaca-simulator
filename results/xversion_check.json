@@ -1,0 +1,29 @@
+{
+ "scenarios": [
+  "primary",
+  "stale",
+  "stale_P2",
+  "heavy_stale",
+  "poisson",
+  "noisy",
+  "expensive_query"
+ ],
+ "seeds": [
+  1002,
+  1017
+ ],
+ "policies": [
+  "RR",
+  "MCT-cache",
+  "Risk-cache",
+  "Prediction-EWM",
+  "Prediction-Kalman",
+  "Age-triggered",
+  "Random-query",
+  "Gap-query",
+  "Oracle-state"
+ ],
+ "runs_compared": 126,
+ "metrics_compared": 2898,
+ "mismatches": []
+}

@@ -1,0 +1,24 @@
+{
+ "time": "2026-12-16 06:17:07",
+ "removed": {
+  "ablation.csv": 300,
+  "confirm.csv": "moved whole (superseded stage)",
+  "design.csv": 180,
+  "ks.csv": 90,
+  "main.csv": 120,
+  "robust.csv": 150,
+  "scale.csv": 70,
+  "sweep.csv": 200,
+  "validation.csv": 120
+ },
+ "kept": {
+  "ablation.csv": 0,
+  "design.csv": 160,
+  "ks.csv": 30,
+  "main.csv": 600,
+  "robust.csv": 600,
+  "scale.csv": 40,
+  "sweep.csv": 560,
+  "validation.csv": 210
+ }
+}

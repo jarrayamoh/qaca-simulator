@@ -1,0 +1,8 @@
+[2026-12-16 06:24:38] main: start
+[2026-12-16 06:30:47] main: done
+[2026-12-16 06:30:47] sweep: start
+[2026-12-16 06:37:34] sweep: done
+[2026-12-16 06:37:34] plan: start
+[2026-12-16 06:37:35] plan: done
+[2026-12-16 06:37:35] confirm: start
+[2026-12-16 06:37:35] confirm: FAILED, see logs/confirm.log

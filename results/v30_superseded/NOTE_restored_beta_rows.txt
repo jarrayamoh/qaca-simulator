@@ -1,0 +1,5 @@
+2026-12-16: the 30 v_beta rows (Risk-cache beta grid, validation seeds 401-405, primary and stale) were moved here by prune.py
+in round 3 because validate3.py wrote two manifests under one label, so the beta-grid manifest was overwritten.
+They were the current jobs (not superseded); they were restored to results/validation.csv. The beta selection had
+been made before the move, so no reported result changed. validate3.py now uses distinct labels and run_jobs
+refuses duplicate labels within one invocation.

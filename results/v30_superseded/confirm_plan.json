@@ -1,0 +1,22 @@
+{
+ "1": {
+  "QACA": 1.0,
+  "Age-triggered": 1.5,
+  "Random-query": 0.003,
+  "Gap-query": 0.002
+ },
+ "2": {
+  "QACA": 1.0,
+  "Age-triggered": 2.5,
+  "Random-query": 0.01,
+  "Gap-query": 0.01
+ },
+ "practical": {
+  "min_dmr_reduction_pp": 0.5,
+  "max_extra_bytes_per_task": 30.0,
+  "max_dispatcher_util": 0.25,
+  "note": "declared before confirmation seeds 3001-3030 were run; effect of practical interest"
+ },
+ "family": "Holm over all QACA comparisons in both periods (one family)",
+ "written_at": "2026-12-16 01:43:51"
+}

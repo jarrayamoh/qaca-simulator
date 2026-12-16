@@ -1,0 +1,6 @@
+[2026-12-16 06:38:13] confirm: start
+[2026-12-16 06:51:32] confirm: done
+[2026-12-16 06:51:32] audit: start
+[2026-12-16 07:04:20] audit: done
+[2026-12-16 07:04:20] ablation: start
+[2026-12-16 07:04:38] ablation: FAILED, see logs/ablation.log

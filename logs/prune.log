@@ -1,0 +1,12 @@
+ablation.csv kept 300 moved 0
+confirm_v31.csv kept 780 moved 0
+design.csv kept 340 moved 0
+fail.csv kept 40 moved 0
+kcpu.csv kept 200 moved 0
+ks.csv kept 120 moved 0
+main.csv kept 720 moved 0
+robust.csv kept 750 moved 0
+robust_stale.csv kept 250 moved 0
+scale.csv kept 110 moved 0
+sweep.csv kept 880 moved 0
+validation.csv kept 315 moved 30

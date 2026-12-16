@@ -1,0 +1,12 @@
+Risk-cache K 32 93 us (cv 0.00) ratio 1.00
+Risk-cache K 8 83 us (cv 0.00) ratio 0.89
+Risk-cache K 64 102 us (cv 0.00) ratio 1.10
+Risk-cache K 128 119 us (cv 0.01) ratio 1.27
+Risk-cache K 256 154 us (cv 0.06) ratio 1.65
+Risk-cache K 512 212 us (cv 0.00) ratio 2.28
+QACA K 32 1114 us (cv 0.13) ratio 1.00
+QACA K 8 986 us (cv 0.07) ratio 0.89
+QACA K 64 1204 us (cv 0.13) ratio 1.08
+QACA S 8 1117 us ratio 1.00
+QACA S 4 1000 us ratio 0.90
+QACA S 16 1343 us ratio 1.20

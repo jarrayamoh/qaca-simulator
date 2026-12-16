@@ -1,0 +1,67 @@
+{
+ "1": {
+  "QACA": 1.0,
+  "Age-triggered": 1.5,
+  "Random-query": 0.003,
+  "Gap-query": 0.002,
+  "equal_cost": {
+   "Gap-query_at_QACA_bytes": 0.01,
+   "QACA_at_Gap_bytes": 2.0
+  }
+ },
+ "2": {
+  "QACA": 1.0,
+  "Age-triggered": 2.5,
+  "Random-query": 0.01,
+  "Gap-query": 0.01,
+  "equal_cost": {
+   "Gap-query_at_QACA_bytes": 0.02,
+   "QACA_at_Gap_bytes": 2.0
+  }
+ },
+ "practical": {
+  "min_dmr_reduction_pp": 0.5,
+  "max_extra_bytes_per_task": 30.0,
+  "max_dispatcher_util": 0.25,
+  "note": "unchanged from the v5 plan; declared before confirmation seeds 6001-6030 were run"
+ },
+ "family": "Holm over the twelve comparisons of QACA with Risk-cache, Age-triggered, Random-query, Gap-query, Prediction-EWM and Prediction-Kalman at P = 1 s and 2 s",
+ "secondary": "equal-cost comparisons (Gap-query at the bytes of QACA; QACA at the bytes of Gap-query) and controls: unadjusted, descriptive",
+ "seeds": [
+  6001,
+  6002,
+  6003,
+  6004,
+  6005,
+  6006,
+  6007,
+  6008,
+  6009,
+  6010,
+  6011,
+  6012,
+  6013,
+  6014,
+  6015,
+  6016,
+  6017,
+  6018,
+  6019,
+  6020,
+  6021,
+  6022,
+  6023,
+  6024,
+  6025,
+  6026,
+  6027,
+  6028,
+  6029,
+  6030
+ ],
+ "simulator": "3.1",
+ "selection_rule": "per setting: mean over the 20 sweep seeds, then bytes/task <= 102.08; min mean DMR; ties within 0.1 pp -> fewer bytes",
+ "written_at": "2026-12-16 06:37:35 +03"
+}
+sha256 38f9f9b50916c34821277ad2fe4c4d7e22f0e6c9b72fef7b8bfb3e6b98d4bc7e
+stage plan done

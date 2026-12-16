@@ -1,0 +1,4 @@
+2026-12-16 06:37:35 +03  plan written, sha256 38f9f9b50916c34821277ad2fe4c4d7e22f0e6c9b72fef7b8bfb3e6b98d4bc7e
+2026-12-16 06:37:35 +03  confirmation started with plan sha256 38f9f9b50916c34821277ad2fe4c4d7e22f0e6c9b72fef7b8bfb3e6b98d4bc7e
+2026-12-16 06:38:13 +0300  confirmation stage aborted by a script error (NameError) before any job ran; restarted with the same plan
+2026-12-16 06:38:14 +03  confirmation started with plan sha256 38f9f9b50916c34821277ad2fe4c4d7e22f0e6c9b72fef7b8bfb3e6b98d4bc7e

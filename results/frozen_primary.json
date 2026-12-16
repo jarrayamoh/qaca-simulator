@@ -1,0 +1,13 @@
+{
+ "beta": 1.0,
+ "kappa": 0.2,
+ "eta": 1.0,
+ "age_threshold": 0.35,
+ "random_p": 0.003,
+ "gap_threshold": 0.002,
+ "kf_q": 1e-05,
+ "kf_r": 0.01,
+ "budget_bytes_per_task": 102.08115416178279,
+ "delay_model": "measured (M-dependent)",
+ "rule": "beta, Kalman: min validation DMR; query policies: min validation DMR s.t. bytes/task <= 102; ties within 0.1 pp -> fewer bytes"
+}
