@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 type: software
 title: "QACA simulator: cost-aware selective telemetry for deadline-constrained edge–cloud task assignment"
-version: "3.1.2"
-date-released: "2026-12-16"
+version: "3.1.3"
+date-released: "2026-12-17"
 license: MIT
 repository-code: "https://github.com/jarrayamoh/qaca-simulator"
 authors:

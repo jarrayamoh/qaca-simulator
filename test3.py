@@ -163,6 +163,89 @@ elif stage == 'kcpu':                           # exploratory: a better no-query
                 jobs.append((sc, replace(cfg, K=K), 'Risk-cache', s, 'kcpu', False))
             jobs.append((sc, replace(cfg, K=64, eta=eta64), 'QACA', s, 'kcpu', False))
     run_jobs(jobs, 'kcpu')
+elif stage == 'tune2':                          # release 3.1.3: prospective tuning of high-K Risk-cache and of QACA (K, eta)
+    base = frozen('stale')
+    for P in [1.0, 2.0]:
+        cfg = replace(base, P=P); sc = f'stale_P{P:g}'
+        for s in TUNE2_SEEDS:
+            for K in [512, 1024, 2048, 4096, 8192]:
+                jobs.append((sc, replace(cfg, K=K), 'Risk-cache', s, 'tune2', False))
+            for K in [32, 64, 128]:
+                for eta in [0.7, 1.0, 1.5, 2.0, 3.0]:
+                    jobs.append((sc, replace(cfg, K=K, eta=eta), 'QACA', s, 'tune2', False))
+    run_jobs(jobs, 'tune2')
+elif stage == 'plan2':                          # second confirmation plan: written and hashed before any seed >= 8001 is run
+    import hashlib, math
+    path = f'{OUT}/confirm_plan_v2.json'
+    if os.path.exists(path) and not FORCE:
+        sys.exit(f'ERROR: {path} exists; the plan is written once')
+    if os.path.exists(f'{OUT}/confirm2.csv'):
+        sys.exit('ERROR: second-confirmation results exist; the plan cannot be rewritten')
+    CAP = 0.25                                   # total dispatcher utilization cap, the threshold declared in the first plan
+    d = pd.read_csv(f'{OUT}/tune2.csv'); plan = {}
+    for P in [1.0, 2.0]:
+        x = d[d.P == P]; plan[f'{P:g}'] = {}
+        for pol, cols in {'Risk-cache': ['K'], 'QACA': ['K', 'eta']}.items():
+            y = x[x.policy == pol]
+            assert (y.groupby(cols).size() == len(TUNE2_SEEDS)).all(), 'incomplete tuning grid'
+            g = y.groupby(cols)[['DMR', 'p99_rt', 'sched_util', 'bytes_per_task']].mean().reset_index()
+            ok = g[g.sched_util <= CAP]
+            if ok.empty:
+                sys.exit(f'ERROR: no {pol} setting meets the utilization cap at P = {P:g}')
+            cand = ok[ok.DMR <= ok.DMR.min() + 0.001].sort_values('sched_util')
+            best = cand.iloc[0]
+            plan[f'{P:g}'][pol] = {c: (int(best[c]) if c == 'K' else float(best[c])) for c in cols}
+            plan[f'{P:g}'][pol + '_tuning_table'] = g.round(6).to_dict('records')
+    # sample size from the pilot (exploratory high-K comparison, test seeds 1001-1020): QACA K=64 vs Risk-cache K=2048
+    k = pd.read_csv(f'{OUT}/kcpu.csv'); req = {}
+    za, zb = 2.4977, 0.8416                       # two-sided alpha = 0.05/4 (Holm worst case), power 0.80
+    for P in [1.0, 2.0]:
+        x = k[k.scenario == f'stale_P{P:g}']
+        q_ = x[x.policy == 'QACA'].set_index('seed'); r_ = x[(x.policy == 'Risk-cache') & (x.K == 2048)].set_index('seed')
+        for ep, v, delta in [('DMR', (q_.DMR - r_.DMR) * 100, 0.5), ('P99', q_.p99_rt - r_.p99_rt, 20.0)]:
+            sd = float(v.std(ddof=1)); req[f'{ep}_P{P:g}'] = dict(pilot_sd=sd, delta=delta, n=math.ceil(((za + zb) * sd / delta) ** 2))
+    n = min(400, int(math.ceil(max(r['n'] for r in req.values()) / 10.0) * 10))
+    plan['sample_size'] = dict(rule='n = ceil(((z_{1-0.0125/2} + z_{0.80}) * pilot SD / delta)^2) per endpoint; take the largest, '
+                                    'round up to a multiple of 10, cap at 400 (compute budget)', per_endpoint=req, n=n)
+    plan['seeds'] = list(range(CONF3_BASE + 1, CONF3_BASE + n + 1))
+    plan['selection_rule'] = ('per method and period: mean over tuning seeds 7001-7020; keep settings with mean total dispatcher '
+                              'utilization <= 0.25 (query waits included); minimum mean DMR; ties within 0.1 pp -> lower utilization')
+    plan['primary'] = ('co-primary: DMR (percentage points) and P99 response time (ms) of QACA minus tuned Risk-cache, '
+                       'at P = 1 s and 2 s; four comparisons, Holm-adjusted two-sided Wilcoxon signed-rank tests (zero '
+                       'differences removed); estimates: mean paired difference with 95% percentile bootstrap interval '
+                       '(100,000 resamples) and Hodges-Lehmann estimate; intervals are per comparison, not simultaneous')
+    plan['practical'] = dict(min_dmr_reduction_pp=0.5, min_p99_reduction_ms=20.0, max_extra_bytes_per_task=30.0,
+                             max_dispatcher_util=0.25)
+    plan['secondary'] = ('descriptive, unadjusted: P95 and mean response time, bytes per task, dispatcher utilization, query '
+                         'rate; Risk-cache at K = 32 as reference')
+    plan['simulator'] = SIM_VERSION
+    plan['written_at'] = time.strftime('%Y-%m-%d %H:%M:%S %Z')
+    txt = json.dumps(plan, indent=1)
+    with open(path, 'w') as f:
+        f.write(txt)
+    h = hashlib.sha256(txt.encode()).hexdigest()
+    with open(path + '.sha256', 'w') as f:
+        f.write(f'{h}  confirm_plan_v2.json\n')
+    with open(f'{OUT}/plan_log.txt', 'a') as f:
+        f.write(f"{plan['written_at']}  second plan written, sha256 {h}\n")
+    print(json.dumps({k_: v for k_, v in plan.items() if not k_.endswith('table')}, indent=1)[:3000]); print('sha256', h)
+elif stage == 'confirm2':
+    import hashlib
+    path = f'{OUT}/confirm_plan_v2.json'
+    txt = open(path).read(); h = hashlib.sha256(txt.encode()).hexdigest()
+    if open(path + '.sha256').read().split()[0] != h:
+        sys.exit('ERROR: the second confirmation plan does not match its recorded hash')
+    if not MANIFEST_ONLY:
+        with open(f'{OUT}/plan_log.txt', 'a') as f:
+            f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S %Z')}  second confirmation started with plan sha256 {h}\n")
+    plan = json.loads(txt); base = frozen('stale')
+    for P in [1.0, 2.0]:
+        pp = plan[f'{P:g}']; cfg = replace(base, P=P); sc = f'stale_P{P:g}'
+        rc = replace(cfg, K=pp['Risk-cache']['K']); qc = replace(cfg, K=pp['QACA']['K'], eta=pp['QACA']['eta'])
+        for s in plan['seeds']:
+            jobs += [(sc, rc, 'Risk-cache', s, 'confirm2', False), (sc, qc, 'QACA', s, 'confirm2', False),
+                     (sc, cfg, 'Risk-cache', s, 'confirm2_ref', False)]
+    run_jobs(jobs, 'confirm2')
 elif stage == 'robust_stale':                  # exploratory: the stale (active) settings under scenario shift
     cfg = frozen('stale')
     scen = {'rs_heavy': dict(rho=0.6), 'rs_poisson': dict(bursty=False), 'rs_noisy': dict(noise=0.15),

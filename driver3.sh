@@ -10,6 +10,8 @@ mkdir -p marks logs results
 [ -f results/cost_model.json ] || { echo "ERROR: results/cost_model.json is missing (run measure_costs.py and measure_k.py)" >&2; exit 1; }
 $PY -c "import json; c = json.load(open('results/cost_model.json')); assert '_K_ratio' in c and '_S_ratio' in c" \
     || { echo "ERROR: cost model lacks K/S ratios (run measure_k.py)" >&2; exit 1; }
+$PY -c "import json; c = json.load(open('results/cost_model.json')); assert '8192' in c['_K_ratio']['Risk-cache'] and '128' in c['_K_ratio']['QACA']" \
+    || { echo "ERROR: cost model lacks the release-3.1.3 K ratios (run measure_k2.py)" >&2; exit 1; }
 $PY -c "import numpy, scipy, pandas, matplotlib" || { echo "ERROR: missing Python dependencies (requirements-lock.txt)" >&2; exit 1; }
 rm -f marks/ALL.done
 
@@ -42,6 +44,10 @@ step scale        $PY test3.py scale
 step kcpu         $PY test3.py kcpu
 step robust_stale $PY test3.py robust_stale
 step fail         $PY test3.py fail
+step tune2        $PY test3.py tune2
+step plan2        $PY test3.py plan2
+step confirm2     $PY test3.py confirm2
+step an_confirm2  $PY an_confirm2.py
 step prune        $PY prune.py
 touch marks/ALL.done
 echo "[$(date '+%F %T')] all stages done"

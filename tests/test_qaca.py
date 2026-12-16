@@ -260,3 +260,16 @@ def test_manifest_label_guard_and_legacy_whitelist(tmp_path, monkeypatch):
     (tmp_path / 'legacy_rows_v30.json').write_text(json.dumps({'rows': {'tiny.csv': key}}, default=str))
     with pytest.raises(SystemExit):
         preflight()
+
+
+def test_new_stage_csv_has_no_duplicates(tmp_path, monkeypatch):
+    import experiments as ex
+    import pandas as pd
+    (tmp_path / 'raw').mkdir(); (tmp_path / 'manifest').mkdir()
+    monkeypatch.setattr(ex, 'OUT', str(tmp_path)); monkeypatch.setattr(ex, 'CAL_SEEDS', [11])
+    monkeypatch.setattr(ex, '_LABELS', set())
+    cfg = replace(SMALL, measure=1.0)
+    jobs = [('tiny', cfg, 'RR', s, 't', False) for s in range(1, 24)]      # more than two flush batches of 10
+    ex.run_jobs(jobs, 'fresh', label='fresh')
+    d = pd.read_csv(tmp_path / 'fresh.csv')
+    assert len(d) == 23 and not d.duplicated(subset=['seed']).any()

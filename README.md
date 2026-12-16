@@ -1,7 +1,24 @@
 # QACA simulator v3.1 — supplementary archive
 
-Simulator v3.1 (archive release 3.1.2: tooling, checks and documentation only, simulation code unchanged since 3.1.1), tests, experiment drivers, analysis scripts and all outputs for the manuscript
-"Cost-Aware Selective Telemetry for Deadline-Constrained Edge–Cloud Task Assignment" (revision v8).
+Simulator v3.1 (archive release 3.1.3: adds the second, prospectively planned confirmation; simulation code unchanged since 3.1.1), tests, experiment drivers, analysis scripts and all outputs for the manuscript
+"Cost-Aware Selective Telemetry for Deadline-Constrained Edge–Cloud Task Assignment" (submission version).
+
+## Release 3.1.3: second confirmation against a tuned high-K no-query estimator
+
+* `measure_k2.py` (with `measure_k_core.py`, copied verbatim from `measure_k.py`) adds measured decision-cost ratios
+  for Risk-cache at K = 4096 and 8192 and QACA at K = 128 to `results/cost_model.json`; existing entries are unchanged.
+* `test3.py tune2`: Risk-cache K ∈ {512, 1024, 2048, 4096, 8192} and QACA K ∈ {32, 64, 128} × η ∈ {0.7, 1.0, 1.5,
+  2.0, 3.0} at P = 1 s and 2 s on fresh tuning seeds 7001–7020 → `results/tune2.csv`.
+* `test3.py plan2`: per method and period, the lowest mean tuning DMR among settings with mean total dispatcher
+  utilization ≤ 0.25 (ties within 0.1 pp → lower utilization); sample size from the pilot (`results/kcpu.csv`) for
+  80% power at the Holm worst-case level → `results/confirm_plan_v2.json` and its `.sha256`, logged in
+  `results/plan_log.txt` before any confirmation seed is run. Written once; it refuses to overwrite.
+* `test3.py confirm2`: verifies the plan hash, then runs the tuned methods (and Risk-cache K = 32 as reference) on
+  seeds 8001–8370 → `results/confirm2.csv`. `an_confirm2.py` analyses it exactly as declared →
+  `results/summaries/confirm2*.csv`, `confirm2.json`.
+* Runner fix: in release 3.1.2, `run_jobs` duplicated its first batch of 10 rows when a stage CSV was written for the
+  first time (the buffer was not cleared). Only `tune2.csv` was affected; its 10 exact duplicates were removed before
+  the plan was written (`results/NOTE_tune2_duplicates.txt`), and a test guards against it.
 
 ## What changed from v3.0 (manuscript v5)
 
@@ -26,14 +43,16 @@ Simulator v3.1 (archive release 3.1.2: tooling, checks and documentation only, s
 | `experiments.py` | Seeds, scenarios, frozen-setting loader, resumable job runner with upsert and manifests |
 | `measure_costs.py`, `measure_k.py` | Decision-cost model (linear in M) and its K and S ratios → `results/cost_model.json` |
 | `validate3.py`, `select3.py` | Validation grids and the selection rule → `results/frozen_{primary,stale}.json` |
-| `test3.py` | Stages: `main sweep plan confirm design robust ablation ks scale kcpu robust_stale fail` |
+| `test3.py` | Stages: `main sweep plan confirm design robust ablation ks scale kcpu robust_stale fail tune2 plan2 confirm2` |
+| `an_confirm2.py` | Analysis of the second confirmation as declared in `results/confirm_plan_v2.json` |
+| `measure_k2.py`, `measure_k_core.py` | Release 3.1.3 decision-cost ratios for the new K values |
 | `audit3.py` | Screening audit on frozen decision states, frozen and operational modes |
 | `an_common.py`, `an3.py` | Analysis with input preflight; tables and figures of Section 6 → `results/summaries/`, `results/figures/` |
 | `gen_tables_v3.py` | Renders the manuscript tables; refuses summaries older than their inputs |
 | `driver3.sh` | Whole chain in order; resumable (`marks/`, `logs/`) |
 | `migrate_v31.py`, `prune.py` | One-time v3.0 → v3.1 migration; removal of rows no manifest lists |
 | `smoke.py`, `smoke_expected.json` | Two-minute smoke run with expected deterministic metrics |
-| `tests/test_qaca.py` | 18 automated tests (`python -m pytest -q tests`, about 5 s) |
+| `tests/test_qaca.py` | 20 automated tests (`python -m pytest -q tests`, about 6 s) |
 | `xversion_check.py`, `qaca_sim_v30_reference.py` | Cross-version check of the reused baseline code paths; the v3.0 simulator, kept only for this check |
 | `results/*.csv` | One row per run (policy × seed × setting); key columns listed in `experiments.KEYS` |
 | `results/manifest/*.json` | For each stage invocation: its CSV, the job keys it is responsible for, its raw logs |
@@ -56,7 +75,7 @@ imported, overriding preexisting values.
 The decision-cost model (`results/cost_model.json`) is hardware-specific. Keep the archived file to reproduce the
 reported numbers exactly; re-measuring it (`measure_costs.py`, then `measure_k.py`) models your hardware instead.
 
-Clean reproduction with the frozen cost model (about 10–14 h on two cores):
+Clean reproduction with the frozen cost model (about 13–17 h on two cores):
 
     mkdir clean && cp -r *.py *.sh tests clean/ && mkdir -p clean/results && cp results/cost_model.json clean/results/
     cd clean && sh driver3.sh && python an3.py && python gen_tables_v3.py

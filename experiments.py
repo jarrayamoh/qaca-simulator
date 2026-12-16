@@ -24,6 +24,8 @@ TEST_SEEDS = list(range(1001, 1031))
 CONF_SEEDS = list(range(3001, 3031))          # v5 confirmation (simulator v3.0), superseded
 CONF2_SEEDS = list(range(6001, 6031))         # v6 confirmation (simulator v3.1), plan written and hashed first
 AUDIT_SEEDS = list(range(5001, 5007))
+TUNE2_SEEDS = list(range(7001, 7021))         # release 3.1.3: tuning for the second confirmation (fresh)
+CONF3_BASE = 8000                               # second confirmation seeds: 8001 ... 8000 + n, n fixed by the plan
 
 def _read_text(p):
     with open(p) as f_:
@@ -184,6 +186,7 @@ def run_jobs(jobs, fname, label=None):
         new = pd.DataFrame(buf)
         if cur is None:
             _write_atomic(new, path)
+            buf.clear()                   # release 3.1.3 fix: 3.1.2 returned here without clearing the buffer
             return
         with warnings.catch_warnings():   # pandas 2.x warns when a batch has an all-NA column; CSV output is unchanged
             warnings.filterwarnings('ignore', message='The behavior of DataFrame concatenation with empty or all-NA',
